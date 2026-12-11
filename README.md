@@ -61,6 +61,8 @@ See M.A.D. in action:
 
 **[▶ Watch the M.A.D. Demo Video](assets/mad-demo.mp4)**
 
+**demo_link: https://www.youtube.com/watch?v=eTBKuOT2HN4**
+
 The demonstration covers the web interface, sensor input workflow, and machine failure investigation output.
 
 ## Problem Statement
