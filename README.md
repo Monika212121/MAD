@@ -55,15 +55,15 @@ Given a machine's operating readings, the platform:
 
 **Project objective:** Build an end-to-end machine failure intelligence workflow that connects data ingestion, feature engineering, model training, evaluation, inference, and an interactive investigation interface.
 
+
+
 ## Demo
 
-See M.A.D. in action:
-
-**[▶ Watch the M.A.D. Demo Video](assets/mad-demo.mp4)**
-
-**demo_link: https://www.youtube.com/watch?v=eTBKuOT2HN4**
+**[▶ Watch M.A.D. — Machine Anomaly Detective](https://www.youtube.com/watch?v=eTBKuOT2HN4)**
 
 The demonstration covers the web interface, sensor input workflow, and machine failure investigation output.
+
+
 
 ## Problem Statement
 
@@ -564,9 +564,3 @@ M.A.D. explores the intersection of predictive maintenance, machine learning, en
 ---
 
 *Machine Anomaly Detective — Don't just detect the risk. Investigate it.*
-
-## Demo
-
-[![M.A.D. Project Demo](https://img.youtube.com/vi/YOUR_VIDEO_ID/maxresdefault.jpg)](https://www.youtube.com/watch?v=eTBKuOT2HN4)
-
-**[▶ Watch M.A.D. — Machine Anomaly Detective](https://www.youtube.com/watch?v=eTBKuOT2HN4)**
