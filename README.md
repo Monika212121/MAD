@@ -8,15 +8,14 @@ M.A.D. (Machine Anomaly Detective) is an experimental predictive-maintenance pla
 
 The goal is not simply to predict whether a machine might fail, but to make the prediction more useful by presenting supporting evidence and suggested inspection actions.
 
-<p align="center">
-  <img src="assets/mad-banner.png" alt="M.A.D. — Machine Anomaly Detective" width="800">
-</p>
 
-<p align="center">
-  <a href="assets/mad-demo.mp4">▶ Watch Project Demo</a>
-</p>
+## Demo
 
----
+**[▶ Watch M.A.D. — Machine Anomaly Detective](https://www.youtube.com/watch?v=eTBKuOT2HN4)**
+
+The demonstration covers the web interface, sensor input workflow, and machine failure investigation output.
+
+
 
 ## Table of Contents
 
@@ -54,15 +53,6 @@ Given a machine's operating readings, the platform:
 6. Presents the investigation through an interactive Flask web interface.
 
 **Project objective:** Build an end-to-end machine failure intelligence workflow that connects data ingestion, feature engineering, model training, evaluation, inference, and an interactive investigation interface.
-
-
-
-## Demo
-
-**[▶ Watch M.A.D. — Machine Anomaly Detective](https://www.youtube.com/watch?v=eTBKuOT2HN4)**
-
-The demonstration covers the web interface, sensor input workflow, and machine failure investigation output.
-
 
 
 ## Problem Statement
