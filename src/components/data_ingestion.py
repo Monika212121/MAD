@@ -1,4 +1,5 @@
 """Load, validate, audit and split the AI4I 2020 data."""
+
 import os
 import sys
 from dataclasses import dataclass
@@ -6,19 +7,18 @@ from dataclasses import dataclass
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-from src.exception import CustomException
 from src.logger import logging
+from src.exception import CustomException
 
 TARGET = "Machine failure"
 MODES = ["TWF", "HDF", "PWF", "OSF", "RNF"]
 ID_COLS = ["UDI", "Product ID"]
-SENSORS = ["Air temperature [K]", "Process temperature [K]",
-           "Rotational speed [rpm]", "Torque [Nm]", "Tool wear [min]"]
+SENSORS = ["Air temperature [K]", "Process temperature [K]", "Rotational speed [rpm]", "Torque [Nm]", "Tool wear [min]"]
 
 
 @dataclass
 class DataIngestionConfig:
-    source_path: str = os.path.join("datasets", "raw", "ai4i2020.csv")
+    source_path: str = os.path.join("datasets", "predictive_maintainence.csv")
     raw_data_path: str = os.path.join("artifacts", "raw.csv")
     train_data_path: str = os.path.join("artifacts", "train.csv")
     val_data_path: str = os.path.join("artifacts", "val.csv")
@@ -28,12 +28,16 @@ class DataIngestionConfig:
 def validate(df):
     required = ID_COLS + ["Type", TARGET] + SENSORS + MODES
     missing = set(required) - set(df.columns)
+
     if missing:
         raise ValueError(f"Missing columns: {sorted(missing)}")
+    
     if df[required].isna().any().any():
         raise ValueError("Dataset contains missing values")
+    
     if not df["Type"].isin(["L", "M", "H"]).all():
         raise ValueError("Type must be L, M or H")
+    
     for col in [TARGET] + MODES:
         if not df[col].isin([0, 1]).all():
             raise ValueError(f"{col} must be 0 or 1")
@@ -41,6 +45,7 @@ def validate(df):
 
 def audit(df):
     any_mode = df[MODES].any(axis=1)
+
     return {
         "rows": len(df),
         "missing_values": int(df.isna().sum().sum()),
@@ -61,6 +66,7 @@ class DataIngestion:
 
     def initiate_data_ingestion(self):
         logging.info("Data ingestion starts")
+
         try:
             df = pd.read_csv(self.config.source_path, encoding="utf-8-sig")
             validate(df)
@@ -72,13 +78,17 @@ class DataIngestion:
             train, val = train_test_split(rest, test_size=0.25, stratify=rest[TARGET], random_state=42)
 
             os.makedirs("artifacts", exist_ok=True)
+
             df.to_csv(self.config.raw_data_path, index=False)
             train.to_csv(self.config.train_data_path, index=False)
             val.to_csv(self.config.val_data_path, index=False)
             test.to_csv(self.config.test_data_path, index=False)
 
             logging.info("Data ingestion completed")
-            return (self.config.train_data_path, self.config.val_data_path,
-                    self.config.test_data_path, report)
+
+            return (self.config.train_data_path, self.config.val_data_path, self.config.test_data_path, report)
+
+        
         except Exception as e:
+            logging.error(f"Error occured in DataIngestion -> initiate_data_ingestion(), error: {e}")
             raise CustomException(e, sys)

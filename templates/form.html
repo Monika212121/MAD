@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.A.D. | Machine Anomaly Detective</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #111318;
+            color: #f5f5f5;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: #1c2029;
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid #343b48;
+        }
+
+        h1 {
+            color: #ff4b4b;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #aab2c0;
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input, select {
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #454d5c;
+            background: #111722;
+            color: white;
+            font-size: 15px;
+            width: 100%;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #ff4b4b;
+            border-color: #ff4b4b;
+        }
+
+        .submit-btn {
+            margin-top: 28px;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            background: #ff4b4b;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #e43c3c;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            background: #111722;
+            border-left: 4px solid #ff4b4b;
+            border-radius: 5px;
+        }
+
+        .note {
+            color: #aab2c0;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>M.A.D.</h1>
+    <p class="subtitle">
+        Machine Anomaly Detective | Industrial Failure Intelligence
+    </p>
+
+    <h3>Machine Sensor Input</h3>
+
+    <form action="{{ url_for('predict_datapoint') }}" method="POST">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="type">Product Type</label>
+                <select id="type" name="type" required>
+                    <option value="L">L - Low quality variant</option>
+                    <option value="M">M - Medium quality variant</option>
+                    <option value="H">H - High quality variant</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="air_temperature">Air Temperature (K)</label>
+                <input
+                    type="number"
+                    id="air_temperature"
+                    name="air_temperature"
+                    step="any"
+                    placeholder="e.g. 298.1"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="process_temperature">Process Temperature (K)</label>
+                <input
+                    type="number"
+                    id="process_temperature"
+                    name="process_temperature"
+                    step="any"
+                    placeholder="e.g. 308.6"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="rotational_speed">Rotational Speed (RPM)</label>
+                <input
+                    type="number"
+                    id="rotational_speed"
+                    name="rotational_speed"
+                    step="any"
+                    placeholder="e.g. 1551"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="torque">Torque (Nm)</label>
+                <input
+                    type="number"
+                    id="torque"
+                    name="torque"
+                    step="any"
+                    placeholder="e.g. 42.8"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="tool_wear">Tool Wear (minutes)</label>
+                <input
+                    type="number"
+                    id="tool_wear"
+                    name="tool_wear"
+                    min="0"
+                    step="any"
+                    placeholder="e.g. 0"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+            ANALYZE MACHINE
+        </button>
+
+    </form>
+
+    {% if final_result %}
+        <div class="result">
+            <h3>Analysis Result</h3>
+            <p>{{ final_result }}</p>
+        </div>
+    {% endif %}
+
+    <p class="note">
+        M.A.D. is an experimental predictive-maintenance prototype.
+        Predictions are not a substitute for professional equipment inspection.
+    </p>
+
+</div>
+
+</body>
+</html>

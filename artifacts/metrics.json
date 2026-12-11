@@ -1,0 +1,100 @@
+{
+  "audit": {
+    "rows": 10000,
+    "missing_values": 0,
+    "duplicate_rows": 0,
+    "failures": 339,
+    "failure_rate": 0.0339,
+    "mode_counts": {
+      "TWF": 46,
+      "HDF": 115,
+      "PWF": 95,
+      "OSF": 98,
+      "RNF": 19
+    },
+    "rows_with_multiple_modes": 24,
+    "failure_without_mode": 9,
+    "mode_without_failure": 18,
+    "excluded_as_leakage_or_id": [
+      "TWF",
+      "HDF",
+      "PWF",
+      "OSF",
+      "RNF",
+      "UDI",
+      "Product ID"
+    ]
+  },
+  "selected_model": "random_forest",
+  "results": {
+    "rule_based": {
+      "test": {
+        "precision": 1.0,
+        "recall": 0.8382352941176471,
+        "f1": 0.912,
+        "tp": 57,
+        "fp": 0,
+        "fn": 11,
+        "tn": 1932
+      }
+    },
+    "numpy_logreg": {
+      "threshold": 0.9350402095819821,
+      "test": {
+        "precision": 0.578125,
+        "recall": 0.5441176470588235,
+        "f1": 0.5606060606060606,
+        "tp": 37,
+        "fp": 27,
+        "fn": 31,
+        "tn": 1905,
+        "average_precision": 0.6304436259603311
+      }
+    },
+    "sklearn_logreg": {
+      "threshold": 0.9350392819458372,
+      "test": {
+        "precision": 0.5692307692307692,
+        "recall": 0.5441176470588235,
+        "f1": 0.556390977443609,
+        "tp": 37,
+        "fp": 28,
+        "fn": 31,
+        "tn": 1904,
+        "average_precision": 0.6306943881780036
+      }
+    },
+    "random_forest": {
+      "threshold": 0.527927754219,
+      "test": {
+        "precision": 0.9298245614035088,
+        "recall": 0.7794117647058824,
+        "f1": 0.848,
+        "tp": 53,
+        "fp": 4,
+        "fn": 15,
+        "tn": 1928,
+        "average_precision": 0.8692142671127722
+      }
+    },
+    "high_alert_system": {
+      "test": {
+        "precision": 0.9344262295081968,
+        "recall": 0.8382352941176471,
+        "f1": 0.8837209302325582,
+        "tp": 57,
+        "fp": 4,
+        "fn": 11,
+        "tn": 1928
+      }
+    }
+  },
+  "numpy_vs_sklearn_max_probability_difference": 0.0022253315660227813,
+  "selected_recall_by_mode": {
+    "TWF": "1/10",
+    "HDF": "26/29",
+    "PWF": "12/13",
+    "OSF": "16/16",
+    "RNF": "0/0"
+  }
+}

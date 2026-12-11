@@ -1,0 +1,18 @@
+[OK] Model artifact: D:\MAD\artifacts\model.pkl
+[OK] Selected model: random_forest
+[OK] Threshold: 0.5279
+[OK] Prediction pipeline smoke test passed.
+
+[M.A.D.] Model artifact is valid.
+
+=======================================================
+ M.A.D. — MACHINE ANOMALY DETECTIVE
+=======================================================
+
+[M.A.D.] Starting web application...
+
+[M.A.D.] Application ready!
+[M.A.D.] Open: http://127.0.0.1:5000
+
+ * Serving Flask app 'application'
+ * Debug mode: off

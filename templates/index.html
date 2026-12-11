@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>M.A.D. | Machine Anomaly Detective</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #101319;
+            color: #f4f5f7;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            border-bottom: 1px solid #292f3a;
+        }
+
+        .logo {
+            color: #ff4b4b;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .nav-label {
+            color: #929baa;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero {
+            max-width: 1100px;
+            margin: auto;
+            padding: 85px 25px 70px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: #ff6666;
+            background: #281b20;
+            border: 1px solid #703737;
+            padding: 7px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(42px, 7vw, 76px);
+            line-height: 1.1;
+            margin-bottom: 15px;
+            letter-spacing: -2px;
+        }
+
+        h1 span {
+            color: #ff4b4b;
+        }
+
+        .hero-subtitle {
+            color: #aab2c0;
+            font-size: 19px;
+            margin-bottom: 18px;
+        }
+
+        .hero-description {
+            max-width: 720px;
+            margin: 0 auto 32px;
+            color: #929baa;
+            font-size: 15px;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #ff4b4b;
+            color: white;
+            padding: 13px 28px;
+            border-radius: 7px;
+            font-weight: 700;
+            transition: .2s ease;
+        }
+
+        .primary-btn:hover {
+            background: #e83b3b;
+            transform: translateY(-2px);
+        }
+
+        .secondary-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #ff7777;
+            border: 1px solid #703737;
+            padding: 11px 22px;
+            border-radius: 7px;
+            margin-left: 10px;
+        }
+
+        .section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 50px 25px;
+        }
+
+        .section-heading {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .section-description {
+            color: #929baa;
+            max-width: 720px;
+            margin-bottom: 28px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: #1b202a;
+            border: 1px solid #303846;
+            border-radius: 10px;
+            padding: 24px;
+        }
+
+        .feature-card h3 {
+            color: #ff6666;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .feature-card p {
+            color: #aab2c0;
+            font-size: 14px;
+        }
+
+        .sensor-panel {
+            background: #1b202a;
+            border: 1px solid #303846;
+            border-radius: 10px;
+            padding: 28px;
+        }
+
+        .sensor-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .sensor-item {
+            border-left: 3px solid #ff4b4b;
+            padding-left: 13px;
+        }
+
+        .sensor-item strong {
+            display: block;
+            font-size: 15px;
+        }
+
+        .sensor-item span {
+            color: #929baa;
+            font-size: 13px;
+        }
+
+        .notice {
+            margin-top: 22px;
+            padding: 16px;
+            border: 1px solid #55452b;
+            background: #28241c;
+            border-radius: 8px;
+            color: #d4bd91;
+            font-size: 13px;
+        }
+
+        /* Investigation report */
+
+        .report-card {
+            background: #1b202a;
+            border: 1px solid #303846;
+            border-top: 4px solid #929baa;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .report-card.HIGH {
+            border-top-color: #ff4b4b;
+        }
+
+        .report-card.MEDIUM {
+            border-top-color: #efaa42;
+        }
+
+        .report-card.LOW {
+            border-top-color: #36b879;
+        }
+
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .report-label {
+            color: #929baa;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+        }
+
+        .report-header h2 {
+            margin-top: 5px;
+            font-size: 27px;
+        }
+
+        .risk-score {
+            color: #ff6666;
+            font-size: 36px;
+            font-weight: 800;
+            text-align: right;
+        }
+
+        .risk-score small {
+            display: block;
+            color: #929baa;
+            font-size: 11px;
+            font-weight: 400;
+        }
+
+        .risk-meter {
+            height: 8px;
+            background: #303846;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 22px;
+        }
+
+        .risk-meter-fill {
+            height: 100%;
+            background: #ff4b4b;
+            border-radius: 10px;
+        }
+
+        .report-card.MEDIUM .risk-meter-fill {
+            background: #efaa42;
+        }
+
+        .report-card.LOW .risk-meter-fill {
+            background: #36b879;
+        }
+
+        .report-section {
+            border-top: 1px solid #303846;
+            margin-top: 24px;
+            padding-top: 20px;
+        }
+
+        .report-section h3 {
+            color: #ff6666;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .report-section p,
+        .report-section li {
+            color: #b5bdc9;
+            font-size: 14px;
+        }
+
+        .report-section ul {
+            padding-left: 22px;
+        }
+
+        .report-section li {
+            margin-bottom: 10px;
+        }
+
+        .report-section li p {
+            margin-top: 3px;
+        }
+
+        .muted {
+            color: #929baa !important;
+            font-size: 12px !important;
+            margin-bottom: 12px;
+        }
+
+        .report-disclaimer {
+            border-top: 1px solid #303846;
+            margin-top: 25px;
+            padding-top: 18px;
+            color: #929baa;
+            font-size: 12px;
+        }
+
+        .error-message {
+            max-width: 1050px;
+            margin: 25px auto 0;
+            padding: 15px 20px;
+            background: #321d22;
+            border: 1px solid #8e3c46;
+            border-radius: 8px;
+            color: #ffaaaa;
+        }
+
+        .cta {
+            text-align: center;
+            padding: 65px 25px 80px;
+            border-top: 1px solid #292f3a;
+            margin-top: 35px;
+        }
+
+        .cta h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            color: #929baa;
+            margin-bottom: 25px;
+        }
+
+        footer {
+            text-align: center;
+            border-top: 1px solid #292f3a;
+            padding: 22px;
+            color: #737d8d;
+            font-size: 12px;
+        }
+
+        @media (max-width: 750px) {
+            .feature-grid,
+            .sensor-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 60px;
+            }
+
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .nav-label {
+                font-size: 9px;
+            }
+
+            .report-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">M.A.D.</div>
+        <div class="nav-label">Machine Anomaly Detective</div>
+    </nav>
+
+    <main>
+
+        {% if error %}
+        <div class="error-message" role="alert">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <section class="hero">
+
+            <div class="eyebrow">
+                PREDICTIVE MAINTENANCE INTELLIGENCE
+            </div>
+
+            <h1>
+                Machines fail.<br>
+                <span>M.A.D. investigates.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                Machine Anomaly Detective
+            </p>
+
+            <p class="hero-description">
+                An experimental industrial failure-intelligence platform
+                that analyzes machine operating conditions, estimates
+                failure risk, and investigates potential failure indicators
+                using sensor data and machine learning.
+            </p>
+
+            <a href="{{ url_for('predict_datapoint') }}"
+               class="primary-btn">
+                ANALYZE MACHINE &rarr;
+            </a>
+
+        </section>
+
+
+        {% if result %}
+        <section class="section" id="investigation-report">
+
+            <h2 class="section-heading">Machine Investigation Report</h2>
+
+            <p class="section-description">
+                M.A.D. has analyzed the submitted machine parameters.
+                Review the prediction and supporting evidence below.
+            </p>
+
+            <div class="report-card {{ result.risk_level }}">
+
+                <div class="report-header">
+                    <div>
+                        <span class="report-label">
+                            FAILURE RISK ASSESSMENT
+                        </span>
+
+                        <h2>{{ result.risk_level }} RISK</h2>
+                    </div>
+
+                    <div class="risk-score">
+                        {{ "%.1f"|format(result.risk_score) }}%
+                        <small>Estimated failure probability</small>
+                    </div>
+                </div>
+
+                <div class="risk-meter">
+                    <div class="risk-meter-fill"
+                         style="width: {{ result.risk_score }}%,">
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h3>Decision Summary</h3>
+                    <p>{{ result.decision_summary }}</p>
+                </div>
+
+                <div class="report-section">
+                    <h3>Analysis Summary</h3>
+                    <p>{{ result.analysis_summary }}</p>
+                </div>
+
+                {% if result.likely_reasons %}
+                <div class="report-section">
+                    <h3>Potential Failure Indicators</h3>
+
+                    <ul>
+                        {% for reason in result.likely_reasons %}
+                        <li>
+                            <strong>{{ reason.mode }}</strong>
+                            <p>{{ reason.evidence }}</p>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                {% if result.next_steps %}
+                <div class="report-section">
+                    <h3>Recommended Engineering Checks</h3>
+
+                    <ul>
+                        {% for step in result.next_steps %}
+                        <li>{{ step }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                {% if result.top_risk_factors %}
+                <div class="report-section">
+                    <h3>Model Evidence</h3>
+
+                    <p class="muted">
+                        Features associated with the model prediction.
+                        These contributions are not proof of causation.
+                    </p>
+
+                    <ul>
+                        {% for factor in result.top_risk_factors %}
+                        <li>
+                            <strong>{{ factor.feature }}</strong>:
+                            {{ factor.log_odds }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <p class="report-disclaimer">
+                    This is an experimental predictive-maintenance
+                    assessment. It does not confirm a machine fault
+                    or replace professional equipment inspection.
+                </p>
+
+            </div>
+
+        </section>
+        {% endif %}
+
+
+        <section class="section">
+
+            <h2 class="section-heading">What does M.A.D. do?</h2>
+
+            <p class="section-description">
+                M.A.D. is designed to go beyond a simple failure prediction
+                by combining risk estimation, failure investigation and
+                model evidence.
+            </p>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <h3>01. Failure Risk</h3>
+                    <p>
+                        Analyze machine sensor readings and estimate
+                        the probability of machine failure using
+                        a trained classification model.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>02. Failure Investigation</h3>
+                    <p>
+                        Investigate potential failure-mode indicators
+                        and identify operating conditions associated
+                        with elevated risk.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>03. Model Insights</h3>
+                    <p>
+                        Examine influential input features and model
+                        evidence to make predictions easier to investigate.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="section">
+
+            <h2 class="section-heading">Machine parameters</h2>
+
+            <p class="section-description">
+                M.A.D. analyzes six operating parameters from the
+                AI4I 2020 Predictive Maintenance dataset.
+            </p>
+
+            <div class="sensor-panel">
+
+                <div class="sensor-grid">
+
+                    <div class="sensor-item">
+                        <strong>Product Type</strong>
+                        <span>Machine variant: L, M or H</span>
+                    </div>
+
+                    <div class="sensor-item">
+                        <strong>Air Temperature</strong>
+                        <span>Ambient temperature in Kelvin</span>
+                    </div>
+
+                    <div class="sensor-item">
+                        <strong>Process Temperature</strong>
+                        <span>Process temperature in Kelvin</span>
+                    </div>
+
+                    <div class="sensor-item">
+                        <strong>Rotational Speed</strong>
+                        <span>Machine speed in RPM</span>
+                    </div>
+
+                    <div class="sensor-item">
+                        <strong>Torque</strong>
+                        <span>Applied torque in Nm</span>
+                    </div>
+
+                    <div class="sensor-item">
+                        <strong>Tool Wear</strong>
+                        <span>Accumulated tool wear in minutes</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="notice">
+                <strong>Research note:</strong>
+                This prototype uses the publicly available AI4I 2020
+                synthetic predictive-maintenance dataset. Its predictions
+                are experimental and are not validated industrial safety
+                decisions.
+            </div>
+
+        </section>
+
+
+        <section class="cta">
+
+            <h2>Every anomaly has a story.</h2>
+
+            <p>
+                Feed the machine parameters. Let M.A.D. investigate.
+            </p>
+
+            <a href="{{ url_for('predict_datapoint') }}"
+               class="primary-btn">
+                START INVESTIGATION &rarr;
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        M.A.D. — Machine Anomaly Detective |
+        Experimental Predictive Maintenance Platform
+    </footer>
+
+</body>
+</html>
