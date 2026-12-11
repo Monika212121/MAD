@@ -564,3 +564,9 @@ M.A.D. explores the intersection of predictive maintenance, machine learning, en
 ---
 
 *Machine Anomaly Detective — Don't just detect the risk. Investigate it.*
+
+## Demo
+
+[![M.A.D. Project Demo](https://img.youtube.com/vi/YOUR_VIDEO_ID/maxresdefault.jpg)](https://www.youtube.com/watch?v=eTBKuOT2HN4)
+
+**[▶ Watch M.A.D. — Machine Anomaly Detective](https://www.youtube.com/watch?v=eTBKuOT2HN4)**
